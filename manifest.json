@@ -1,0 +1,10 @@
+{
+  "name": "نكسس ستوديو",
+  "short_name": "نكسس",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0c0b16",
+  "theme_color": "#7c5cff",
+  "lang": "ar",
+  "dir": "rtl"
+}

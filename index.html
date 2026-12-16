@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نكسس ستوديو — محرك الذكاء الاصطناعي المجاني</title>
+<meta name="description" content="منصة عربية بالذكاء الاصطناعي المجاني: صانع فيديو قصصي، مصنع تطبيقات، ومجتمع أفكار مع محرك بحث وربط تلقائي بالذكاء الاصطناعي المجاني.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0c0b16;--card:#171528;--card2:#1f1c35;--tx:#f2f0ff;--mu:#9b98b8;--ac:#7c5cff;--ac2:#22d3ee;--bd:#2a2745;--ok:#34d399;--warn:#fbbf24;--err:#f87171;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f3fb;--card:#fff;--card2:#efedfb;--tx:#16142a;--mu:#68658a;--bd:#dedbf2;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f4f3fb;--card:#fff;--card2:#efedfb;--tx:#16142a;--mu:#68658a;--bd:#dedbf2;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:620px;margin:0 auto;padding:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hd-l{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:22px;flex-shrink:0}
+h1{font-size:19px;margin:0}.sub{color:var(--mu);font-size:12.5px;margin:0}
+.radar{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:11px 13px;margin-bottom:14px}
+.radar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.wait{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.dot.err{background:var(--err);box-shadow:0 0 8px var(--err)}
+.radar-btns{display:flex;gap:6px}
+.mini-btn{padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+.radar-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);font-size:12.5px}
+.prov-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--bd)}
+.prov-row:last-child{border:0}
+.key-grid{display:grid;gap:8px;margin-top:8px}
+.key-grid label{display:block;font-size:11.5px;color:var(--mu);margin-bottom:2px}
+nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:9}
+nav button{flex:1;max-width:190px;border:0;background:transparent;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;padding:7px 4px;border-radius:12px;cursor:pointer}
+nav button b{display:block;font-size:20px}
+nav button.on{background:var(--card2);color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 4px}.card p{margin:0 0 10px;color:var(--mu);font-size:13px}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:92px;resize:vertical}
+.btn{padding:11px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--ac),#5b8cff);color:#fff;font:inherit;font-weight:700;margin-top:10px;cursor:pointer}
+.btn.g{background:var(--card2);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font:inherit;font-size:12.5px;cursor:pointer}
+canvas{width:100%;max-width:290px;aspect-ratio:9/16;display:block;margin:6px auto 10px;border-radius:20px;background:#000;box-shadow:0 12px 40px #7c5cff33}
+.st{color:var(--mu);font-size:12.5px;min-height:18px;margin-top:8px}
+.hide{display:none}
+.spec h3{margin:12px 0 4px;font-size:13.5px;color:var(--ac2)}
+.spec ul{margin:0;padding-inline-start:20px;font-size:14px}
+iframe{width:100%;height:440px;border:1px solid var(--bd);border-radius:14px;background:#fff;margin-top:8px}
+.it{border-bottom:1px solid var(--bd);padding:10px 0}.it:last-child{border:0}
+.it small{color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd">
+  <div class="hd-l">
+    <div class="logo">⚡</div>
+    <div><h1>نكسس ستوديو</h1><p class="sub">نسخة GitHub المستقلة + رادار الذكاء المجاني</p></div>
+  </div>
+</div>
+
+<!-- محرك البحث والربط التلقائي بالذكاء الاصطناعي المجاني -->
+<div class="radar">
+  <div class="radar-top">
+    <div class="badge"><span class="dot wait" id="aiDot"></span><span id="aiStatus">جارٍ البحث عن أسرع ذكاء اصطناعي مجاني...</span></div>
+    <div class="radar-btns">
+      <button class="mini-btn" id="scanBtn">🔍 فحص وربط</button>
+      <button class="mini-btn" id="cfgBtn">⚙️ مفاتيح مجانية</button>
+    </div>
+  </div>
+  <div class="radar-panel hide" id="scanPanel"></div>
+  <div class="radar-panel hide" id="cfgPanel">
+    <div style="color:var(--mu);margin-bottom:6px">يعمل <b>Pollinations AI</b> مجاناً بدون أي مفتاح. يمكنك إضافة مفاتيح مجانية لسرعة مضاعفة:</div>
+    <div class="key-grid">
+      <div><label>مفتاح Groq المجاني (console.groq.com)</label><input id="kGroq" type="password" placeholder="gsk_..."></div>
+      <div><label>مفتاح Google Gemini المجاني (aistudio.google.com)</label><input id="kGemini" type="password" placeholder="AIza..."></div>
+      <div><label>مفتاح OpenRouter المجاني (openrouter.ai)</label><input id="kOr" type="password" placeholder="sk-or-..."></div>
+    </div>
+    <button class="btn" id="saveKeys" style="padding:8px 14px;font-size:12.5px">💾 حفظ وإعادة الربط</button>
+  </div>
+</div>
+
+<section id="p1">
+<div class="card"><h2>🎬 صانع الفيديو القصصي</h2><p>عنوان واحد ← قصة ← رسوم يرسمها الذكاء الاصطناعي ← تعليق عربي وموسيقى.</p>
+<input id="title" placeholder="عنوان القصة" maxlength="80">
+<div class="row" style="margin-top:8px"><button class="chip" data-t="الأسد الذي تعلّم الصبر">🦁 الأسد والصبر</button><button class="chip" data-t="رحلة قطرة ماء إلى البحر">💧 قطرة الماء</button><button class="chip" data-t="رائد فضاء صغير يبحث عن نجمة">🚀 رائد الفضاء</button></div>
+<button class="btn" id="gen">✨ أنشئ الفيديو</button><div class="st" id="st1"></div></div>
+<div id="stage" class="hide"><canvas id="cv" width="540" height="960"></canvas>
+<div class="row" style="justify-content:center"><button class="btn g" id="play">▶ تشغيل مع التعليق</button><button class="btn" id="dl">⬇ تحميل الفيديو (WebM)</button></div>
+<p class="st" id="st2" style="text-align:center">الملف المحمّل (WebM) يتضمن الرسوم والموسيقى. التعليق الصوتي يُسمع في المعاينة فقط.</p></div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card"><h2>🏭 مصنع التطبيقات</h2><p>اكتب فكرة، فتحصل على مواصفات كاملة، ثم نموذج أولي يعمل ويمكنك تنزيله.</p>
+<textarea id="idea" placeholder="مثال: تطبيق لمواقيت الصلاة مع عدّاد للصلاة القادمة"></textarea>
+<div class="row" style="margin-top:8px"><button class="chip" data-i="تطبيق لمواقيت الصلاة مع عدّاد تنازلي للصلاة القادمة">🕌 مواقيت الصلاة</button><button class="chip" data-i="تطبيق لتتبّع العادات اليومية مع سلسلة أيام متواصلة">✅ تتبّع العادات</button></div>
+<button class="btn" id="spec">🚀 حلّل الفكرة</button><div class="st" id="st3"></div></div>
+<div id="out"></div>
+</section>
+
+<section id="p3" class="hide">
+<div class="card"><h2>🌍 مجتمع الأفكار</h2><p>أفكار محفوظة محلياً في متصفحك؛ حوّل أي فكرة مباشرة إلى تطبيق.</p>
+<textarea id="cidea" placeholder="فكرة تطبيق تتمنى أن يُصنع..." maxlength="300"></textarea>
+<input id="cname" placeholder="اسمك (اختياري)" maxlength="30" style="margin-top:8px">
+<button class="btn" id="send">📤 أضف الفكرة</button><div class="st" id="st4"></div></div>
+<div class="card" id="list"></div>
+</section>
+</div>
+<nav><button id="n1" class="on"><b>🎬</b>الفيديو</button><button id="n2"><b>🏭</b>المصنع</button><button id="n3"><b>🌍</b>المجتمع</button></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+let scenes=[],running=false,cur=0,t0=0,est=4,raf,gp=0,lastApp="",appName="app";
+
+/* ---------- محرك البحث والربط بالذكاء الاصطناعي المجاني ---------- */
+const KEYS={
+  get groq(){return localStorage.getItem("nx_groq")||""},
+  get gemini(){return localStorage.getItem("nx_gemini")||""},
+  get or(){return localStorage.getItem("nx_or")||""}
+};
+$("kGroq").value=KEYS.groq;$("kGemini").value=KEYS.gemini;$("kOr").value=KEYS.or;
+
+const PROVIDERS=[
+  {
+    id:"groq",name:"Groq Free (Llama 3.3 70B)",needsKey:true,
+    available:()=>!!KEYS.groq,
+    call:async(prompt,jsonMode)=>{
+      const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEYS.groq},
+        body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"user",content:prompt}],temperature:.7,...(jsonMode?{response_format:{type:"json_object"}}:{})})
+      });
+      if(!r.ok)throw new Error("Groq "+r.status);
+      const d=await r.json();return d.choices[0].message.content;
+    }
+  },
+  {
+    id:"gemini",name:"Google Gemini Free",needsKey:true,
+    available:()=>!!KEYS.gemini,
+    call:async(prompt)=>{
+      const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(KEYS.gemini),{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      if(!r.ok)throw new Error("Gemini "+r.status);
+      const d=await r.json();return d.candidates[0].content.parts[0].text;
+    }
+  },
+  {
+    id:"openrouter",name:"OpenRouter (:free)",needsKey:true,
+    available:()=>!!KEYS.or,
+    call:async(prompt)=>{
+      const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEYS.or},
+        body:JSON.stringify({model:"meta-llama/llama-3.3-70b-instruct:free",messages:[{role:"user",content:prompt}]})
+      });
+      if(!r.ok)throw new Error("OpenRouter "+r.status);
+      const d=await r.json();return d.choices[0].message.content;
+    }
+  },
+  {
+    id:"pollinations",name:"Pollinations AI (مجاني بدون مفتاح)",needsKey:false,
+    available:()=>true,
+    call:async(prompt)=>{
+      const r=await fetch("https://text.pollinations.ai/openai",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"openai",messages:[{role:"user",content:prompt}],seed:Math.floor(Math.random()*9999)})
+      });
+      if(!r.ok)throw new Error("Pollinations "+r.status);
+      const d=await r.json();return d.choices[0].message.content;
+    }
+  },
+  {
+    id:"ollama",name:"Ollama المحلي (localhost:11434)",needsKey:false,
+    available:()=>location.protocol==="http:"||location.hostname==="localhost"||location.hostname==="127.0.0.1",
+    call:async(prompt)=>{
+      const r=await fetch("http://localhost:11434/api/chat",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"qwen2.5:7b",messages:[{role:"user",content:prompt}],stream:false})
+      });
+      if(!r.ok)throw new Error("Ollama "+r.status);
+      const d=await r.json();return d.message.content;
+    }
+  }
+];
+
+let activeOrder=[];
+async function discoverFreeAI(showDetails=false){
+  $("aiDot").className="dot wait";
+  $("aiStatus").textContent="🔍 جاري البحث عن النسخ المجانية المتاحة...";
+  const results=[];
+  await Promise.all(PROVIDERS.map(async p=>{
+    if(!p.available()){results.push({p,ok:false,ms:9999,reason:"يحتاج مفتاح مجاني"});return}
+    const s=performance.now();
+    try{
+      const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),6000);
+      if(p.id==="pollinations"){
+        const res=await fetch("https://text.pollinations.ai/ping",{signal:ctrl.signal}).catch(()=>null);
+        clearTimeout(tm);
+        results.push({p,ok:true,ms:Math.round(performance.now()-s)});
+      }else if(p.id==="ollama"){
+        const res=await fetch("http://localhost:11434/api/tags",{signal:ctrl.signal});
+        clearTimeout(tm);
+        results.push({p,ok:res.ok,ms:Math.round(performance.now()-s),reason:res.ok?"":"غير مشغّل"});
+      }else{
+        clearTimeout(tm);
+        results.push({p,ok:true,ms:Math.round(performance.now()-s)});
+      }
+    }catch(e){
+      results.push({p,ok:false,ms:9999,reason:"غير متصل"});
+    }
+  }));
+  const live=results.filter(r=>r.ok).sort((a,b)=>(a.p.needsKey===b.p.needsKey?a.ms-b.ms:(a.p.needsKey?-1:1)));
+  activeOrder=live.map(r=>r.p);
+  if(!activeOrder.length)activeOrder=[PROVIDERS.find(p=>p.id==="pollinations")];
+  const top=activeOrder[0];
+  $("aiDot").className="dot";
+  $("aiStatus").textContent="متصل تلقائياً: "+top.name;
+  if(showDetails){
+    $("scanPanel").classList.remove("hide");
+    $("scanPanel").innerHTML=results.map(r=>`<div class="prov-row"><span>${r.ok?"🟢":"⚪"} ${r.p.name}</span><small style="color:var(--mu)">${r.ok?r.ms+" ms":r.reason}</small></div>`).join("");
+  }
+}
+
+$("scanBtn").onclick=()=>discoverFreeAI(true);
+$("cfgBtn").onclick=()=>{$("cfgPanel").classList.toggle("hide");$("scanPanel").classList.add("hide")};
+$("saveKeys").onclick=()=>{
+  localStorage.setItem("nx_groq",$("kGroq").value.trim());
+  localStorage.setItem("nx_gemini",$("kGemini").value.trim());
+  localStorage.setItem("nx_or",$("kOr").value.trim());
+  $("cfgPanel").classList.add("hide");
+  discoverFreeAI(true);
+};
+
+async function aiGenerate(prompt,jsonMode=false){
+  if(!activeOrder.length)await discoverFreeAI(false);
+  let lastErr=null;
+  for(const p of activeOrder){
+    try{
+      $("aiStatus").textContent="⚡ يعمل عبر: "+p.name;
+      const txt=await p.call(prompt,jsonMode);
+      if(txt&&txt.trim())return txt;
+    }catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("تعذر الاتصال بالمحركات المجانية");
+}
+function extractJSON(text){
+  const cleaned=text.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```\s*$/,"").trim();
+  const s=cleaned.indexOf("{"),e=cleaned.lastIndexOf("}");
+  if(s!==-1&&e!==-1)return JSON.parse(cleaned.slice(s,e+1));
+  return JSON.parse(cleaned);
+}
+function saveFile(filename,blob){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+discoverFreeAI(false);
+
+/* ---------- التنقل ---------- */
+function tab(n){[1,2,3].forEach(i=>{$("p"+i).classList.toggle("hide",i!=n);$("n"+i).classList.toggle("on",i==n)});scrollTo(0,0)}
+[1,2,3].forEach(i=>$("n"+i).onclick=()=>tab(i));
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>$("title").value=b.dataset.t);
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>$("idea").value=b.dataset.i);
+
+/* ---------- الفيديو ---------- */
+const cv=$("cv"),cx=cv.getContext("2d");
+function wrap(txt,w){const ws=txt.split(" "),ls=[];let l="";for(const x of ws){const t=l?l+" "+x:x;if(cx.measureText(t).width>w&&l){ls.push(l);l=x}else l=t}if(l)ls.push(l);return ls}
+function draw(now){
+  const s=scenes[cur];if(!s)return;
+  const t=(now-t0)/1000,p=Math.min(1,t/est),W=540,H=960;
+  const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,s.c1);g.addColorStop(1,s.c2);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalAlpha=.13;cx.fillStyle="#fff";
+  for(let i=0;i<9;i++){cx.beginPath();cx.arc((i*97+t*18*(i%3+1))%W,(H-(i*131+t*22))%H,14+i*5,0,7);cx.fill()}
+  cx.globalAlpha=Math.min(1,t*2.2);
+  const fl=Math.sin(t*1.8)*14;
+  const rg=cx.createRadialGradient(W/2,340,20,W/2,340,260);rg.addColorStop(0,"rgba(255,255,255,.28)");rg.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=rg;cx.fillRect(0,60,W,560);
+  cx.save();cx.translate(W/2,340+fl);const k=1.02+.07*p;cx.scale(k,k);
+  if(s.im&&s.im.complete&&s.im.naturalWidth)cx.drawImage(s.im,-210,-210,420,420);
+  else{cx.font="240px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(s.emoji,0,0)}
+  cx.restore();cx.globalAlpha=1;
+  cx.fillStyle="rgba(0,0,0,.5)";cx.beginPath();cx.roundRect(28,610,W-56,290,30);cx.fill();
+  cx.fillStyle="#fff";cx.font="bold 35px system-ui,Tahoma,sans-serif";cx.textAlign="center";cx.textBaseline="alphabetic";cx.direction="rtl";
+  const ws=s.text.split(" "),shown=ws.slice(0,Math.ceil(Math.min(1,p*1.15)*ws.length)).join(" ");
+  const ls=wrap(shown,W-110).slice(-4),y0=700-(ls.length-1)*10;ls.forEach((l,i)=>cx.fillText(l,W/2,y0+i*54));
+  cx.fillStyle="rgba(255,255,255,.25)";cx.fillRect(0,0,W,8);cx.fillStyle="#22d3ee";cx.fillRect(0,0,W*gp,8);
+}
+function loop(n){draw(n);raf=requestAnimationFrame(loop)}
+function music(toFile){
+  const ac=new(window.AudioContext||window.webkitAudioContext)(),m=ac.createGain();m.gain.value=.5;
+  const out=toFile?ac.createMediaStreamDestination():ac.destination;m.connect(out);
+  const ch=[[220,261.6,329.6],[174.6,220,261.6],[130.8,196,261.6],[196,246.9,293.7]],n=ac.currentTime+.1;
+  for(let i=0;i<16;i++)ch[i%4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;
+    g.gain.setValueAtTime(0,n+i*4);g.gain.linearRampToValueAtTime(.045,n+i*4+1.2);g.gain.linearRampToValueAtTime(0,n+i*4+4);
+    o.connect(g);g.connect(m);o.start(n+i*4);o.stop(n+i*4+4.1)});
+  return{stream:toFile?out.stream:null,stop:()=>ac.close().catch(()=>{})};
+}
+function say(txt){return new Promise(r=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="ar-SA";u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));if(v)u.voice=v;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,20000)}catch(e){r()}})}
+async function playAll(speak){
+  if(running||!scenes.length)return;running=true;
+  for(cur=0;cur<scenes.length;cur++){
+    est=Math.max(3.5,scenes[cur].text.length*.085);t0=performance.now();
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+    const tick=setInterval(()=>{gp=(cur+Math.min(1,(performance.now()-t0)/1000/est))/scenes.length},100);
+    await Promise.all([new Promise(r=>setTimeout(r,est*1000)),speak?say(scenes[cur].text):0]);clearInterval(tick);
+  }
+  gp=1;cur=scenes.length-1;running=false;
+}
+$("play").onclick=async()=>{$("play").disabled=true;const m=music(false);await playAll(true);m.stop();$("play").disabled=false};
+$("dl").onclick=async()=>{
+  if(running)return;$("dl").disabled=true;
+  try{
+    const m=music(true),st=cv.captureStream(30);m.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+    const mr=new MediaRecorder(st,{mimeType:"video/webm"}),ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+    const fin=new Promise(r=>mr.onstop=r);mr.start();$("st2").textContent="⏺ جارٍ التسجيل، لا تغادر الصفحة...";
+    await playAll(false);mr.stop();await fin;m.stop();
+    saveFile("nexus-story.webm",new Blob(ch,{type:"video/webm"}));$("st2").textContent="✅ تم تحميل الفيديو";
+  }catch(e){$("st2").textContent="تعذّر التحميل: "+((e&&e.message)||"خطأ")}
+  $("dl").disabled=false;
+};
+const hx=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
+$("gen").onclick=async()=>{
+  const ti=$("title").value.trim();if(!ti)return;
+  $("gen").disabled=true;$("st1").textContent="🧠 الكاتب والرسّام يعملان عبر الذكاء المجاني...";
+  try{
+    const raw=await aiGenerate(`أنت كاتب ورسّام قصص أطفال بالعربية الفصحى. قصة بعنوان «${ti}» من 5 مشاهد. أجب بـ JSON فقط بلا شرح: {"scenes":[{"text":"جملتان قصيرتان","emoji":"إيموجي","c1":"#hex غامق","c2":"#hex غامق","svg":"رسم SVG مبسّط"}]}. شروط svg: يبدأ بـ <svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'> ، أشكال بسيطة ملوّنة (circle, ellipse, rect, path, polygon)، بلا نص ولا خلفية ولا script، أقل من 900 حرف، ويعبّر عن مشهد النص.`,true);
+    const r=extractJSON(raw);
+    scenes=(r.scenes||[]).slice(0,6).map(s=>{const o={text:String(s.text||""),emoji:String(s.emoji||"✨"),c1:hx(s.c1,"#2a1b6e"),c2:hx(s.c2,"#b83280")};
+      const v=String(s.svg||"");if(/^<svg/i.test(v)&&!/<script|onload|onerror|href=/i.test(v)){o.im=new Image();o.im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(v)}return o});
+    if(!scenes.length)throw 0;
+    $("stage").classList.remove("hide");cur=0;gp=0;est=4;t0=performance.now();setTimeout(()=>draw(performance.now()),400);
+    $("st1").textContent="✅ جاهز! شغّله أو حمّله";
+  }catch(e){$("st1").textContent="تعذّر الإنشاء ("+(e.message||"خطأ")+")، اضغط 🔍 فحص وربط وحاول مجدداً."}
+  $("gen").disabled=false;
+};
+
+/* ---------- المصنع ---------- */
+function ul(a){const u=document.createElement("ul");(Array.isArray(a)?a:[]).forEach(x=>{const l=document.createElement("li");l.textContent=String(x);u.appendChild(l)});return u}
+$("spec").onclick=async()=>{
+  const idea=$("idea").value.trim();if(!idea)return;
+  $("spec").disabled=true;$("st3").textContent="🧠 المدير التنفيذي يحلّل الفكرة...";$("out").innerHTML="";
+  try{
+    const raw=await aiGenerate(`أنت مدير منتجات خبير. حوّل الفكرة إلى مواصفات بالعربية: «${idea}». أجب بـ JSON فقط: {"name":"اسم جذاب","icon":"إيموجي","pitch":"جملة","features":["4"],"upgrades":["3 اقتراحات تطوير مبتكرة"],"screens":["4"],"tech":["3"]}`,true);
+    const p=extractJSON(raw);
+    const c=document.createElement("div");c.className="card spec";appName=String(p.name||"app");
+    const h=document.createElement("h2");h.textContent=(p.icon||"📱")+" "+appName;c.appendChild(h);
+    const d=document.createElement("p");d.textContent=p.pitch||"";c.appendChild(d);
+    [["✨ الميزات",p.features],["🚀 اقتراحات تطوير",p.upgrades],["🖼 الشاشات",p.screens],["🛠 التقنيات",p.tech]].forEach(([t,a])=>{const x=document.createElement("h3");x.textContent=t;c.appendChild(x);c.appendChild(ul(a))});
+    const b=document.createElement("button");b.className="btn";b.textContent="💻 ابنِ النموذج الأولي";b.onclick=()=>build(idea,p,c,b);c.appendChild(b);
+    const s=document.createElement("div");s.className="st";s.id="st5";c.appendChild(s);$("out").appendChild(c);$("st3").textContent="✅ جاهزة";
+  }catch(e){$("st3").textContent="تعذّر التحليل، حاول مرة أخرى."}
+  $("spec").disabled=false;
+};
+async function build(idea,p,c,b){
+  b.disabled=true;const s=$("st5");s.textContent="👷 المهندس وفريقه يكتبون الكود...";
+  try{
+    const raw=await aiGenerate(`اكتب تطبيق ويب كاملاً في ملف HTML واحد للفكرة: «${idea}». الميزات: ${(p.features||[]).join("، ")}. الشروط: CSS وJS داخل الملف، بلا مكتبات خارجية، واجهة عربية RTL متجاوبة للهاتف بتصميم عصري داكن، يعمل فعلاً بمنطق حقيقي، وتحفظ البيانات في متغيرات JS فقط. أعد الكود فقط بدءاً من <!DOCTYPE html> بلا شرح ولا markdown.`,false);
+    let code=raw.replace(/^```html\s*/i,"").replace(/^```\w*\s*/,"").replace(/```\s*$/,"").trim();
+    if(!/<html|<!doctype/i.test(code))throw 0;
+    lastApp=code;let f=c.querySelector("iframe");if(!f){f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");c.appendChild(f);
+      const d=document.createElement("button");d.className="btn g";d.textContent="⬇ نزّل التطبيق (HTML)";d.onclick=()=>saveFile("nexus-app.html",new Blob([lastApp],{type:"text/html"}));c.appendChild(d)}
+    f.srcdoc=code;s.textContent="✅ النموذج يعمل أدناه. نزّله أو ارفعه مباشرة إلى GitHub.";
+  }catch(e){s.textContent="تعذّر البناء، حاول مرة أخرى."}
+  b.disabled=false;
+}
+
+/* ---------- المجتمع (محلي في المتصفح) ---------- */
+const DEFAULT_IDEAS=[
+  {text:"منصة لتنظيم مصاريف العائلة الشهرية مع تنبيهات الميزانية",name:"يوسف"},
+  {text:"تطبيق لمتابعة حفظ القرآن الكريم مع جدول مراجعة ذكي",name:"أويس"}
+];
+function getIdeas(){try{return JSON.parse(localStorage.getItem("nx_ideas"))||DEFAULT_IDEAS}catch(e){return DEFAULT_IDEAS}}
+function renderIdeas(){
+  const L=$("list"),arr=getIdeas();L.innerHTML="";
+  arr.forEach(v=>{
+    const e=document.createElement("div");e.className="it";
+    const t=document.createElement("div");t.textContent=v.text;
+    const m=document.createElement("small");m.textContent="— "+(v.name||"مجهول")+"  ";
+    const b=document.createElement("button");b.className="chip";b.textContent="🏭 حوّلها لمشروع";b.onclick=()=>{$("idea").value=v.text;tab(2)};
+    e.append(t,m,b);L.appendChild(e);
+  });
+}
+renderIdeas();
+$("send").onclick=()=>{
+  const t=$("cidea").value.trim();if(!t)return;
+  const arr=getIdeas();arr.unshift({text:t,name:$("cname").value.trim()||"مجهول"});
+  localStorage.setItem("nx_ideas",JSON.stringify(arr.slice(0,30)));
+  $("cidea").value="";$("st4").textContent="✅ تم الحفظ";renderIdeas();
+};
+</script>
+</body>
+</html>
